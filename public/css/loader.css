@@ -1,0 +1,79 @@
+@font-face {
+  font-family: 'Righteous-font';
+  src: url('Righteous/Righteous-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+.loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(310deg, #1b625c, #fed525);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 0.75s, visibility 0.75s;
+}
+
+.spinner {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: #1b625c;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* The spinning ring */
+.spinner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 7px solid #1b625c;
+  border-top-color: #fed525;
+  border-radius: 50%;
+  box-sizing: border-box;
+  animation: spin 1s linear infinite;
+  z-index: 1;
+
+}
+
+
+/* Text is flex-centered */
+.spinner-text {
+  position: relative;
+  z-index: 2;
+  font-size: 18px;
+  font-weight: normal;
+  display: flex;
+  line-height: 1;
+  font-family: 'Righteous-font', 'Times New Roman', Times, serif;
+}
+
+.letter-m{
+  color: #fff;
+}
+
+.letter-kesh{
+  color: #fed525;
+}
+
+.loader-hidden{
+    opacity: 0;
+    visibility: hidden;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
